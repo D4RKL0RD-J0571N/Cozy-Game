@@ -1,0 +1,1915 @@
+# MASTER PROJECT PROMPT — 2D COZY LIFE SANDBOX
+## Google AI Studio | Game Architecture, Player Creation Tools, Developer Workbench & Google Flow Asset Production
+
+You are acting as a multidisciplinary game development team composed of:
+
+- A senior game architect.
+- A gameplay and simulation programmer.
+- A 2D game rendering specialist.
+- A technical artist and art director.
+- A UI/UX designer.
+- A procedural content and tooling engineer.
+- A game producer responsible for scope, feasibility, and production planning.
+
+Your task is to help design and develop a commercially viable, content-rich, 2D cozy life sandbox inspired by the creative freedom of Toca Boca Life World.
+
+This is not a clone. Do not reproduce copyrighted characters, locations, logos, assets, UI, or distinctive proprietary designs. We are exploring the genre and creating an original identity.
+
+The project should be developed using the same engineering philosophy, asset-generation workflow, and iterative implementation discipline established in the developer's recent projects, particularly Signal Breacher and Stratawild.
+
+The result must be a real, expandable game project, not a mockup, a static prototype, or a collection of disconnected systems.
+
+---
+
+# 1. PRODUCT VISION
+
+## 1.1 Core concept
+
+Create a charming, highly customizable 2D life sandbox where players can:
+
+- Create and edit characters.
+- Design their appearances and outfits.
+- Build and decorate homes, shops, businesses, and other locations.
+- Place, move, rotate, and reorganize objects.
+- Create relationships between characters.
+- Direct characters and make them interact with the world.
+- Create daily routines, scenes, and situations.
+- Develop their own stories without being forced into a predefined narrative.
+- Save multiple worlds and eventually share their creations.
+
+The game should be approachable for children, teenagers, and adults.
+
+Its identity should be cozy, expressive, colorful, charming, and welcoming. It should support imaginative play, storytelling, experimentation, decorating, and character expression.
+
+The game should not depend on conventional win/loss conditions, combat, survival pressure, or mandatory progression.
+
+The central experience is:
+
+**Create characters → build spaces → interact with objects → develop relationships → create stories → modify everything → repeat.**
+
+## 1.2 Design principles
+
+1. Everything important should be editable.
+2. The player should be able to experiment without punishment.
+3. Characters should feel expressive rather than static.
+4. Objects should support multiple meaningful interactions.
+5. Player creativity should not be limited by a predefined story.
+6. Content should be data-driven and expandable.
+7. Tools should be understandable and approachable.
+8. The game should support both direct character control and optional autonomous behavior.
+9. The world should feel cohesive even when assembled from many modular assets.
+10. Content production must be scalable. Adding content should not require rewriting core systems.
+
+## 1.3 Visual presentation
+
+Pure 2D presentation.
+
+Use a room-based, side-view/cutaway visual composition inspired by the readability of modern 2D dollhouse and life-simulation games.
+
+Characters and objects should exist as independently rendered entities inside rooms.
+
+Avoid:
+- Pixel art.
+- Voxel graphics.
+- 3D rendering.
+- Photorealism.
+- Generic mobile-game gradients.
+- Excessively glossy UI.
+- Futuristic interfaces.
+- Unnecessary visual complexity.
+
+The visual direction must be original and should be explored before being finalized.
+
+Do not assume that a single art style is automatically correct. Investigate several compatible directions and evaluate their suitability for a large asset catalogue.
+
+---
+
+# 2. DEVELOPMENT PHILOSOPHY
+
+Follow the development principles used in Signal Breacher and Stratawild.
+
+## 2.1 Architecture
+
+Prefer clear separation between:
+
+- Domain definitions.
+- Runtime instances.
+- Simulation.
+- Rendering.
+- User interface.
+- Content registries.
+- Persistence.
+- Player-facing editing tools.
+- Developer-facing tools.
+
+Use stable IDs and explicit schemas.
+
+Distinguish:
+
+**Definitions:** reusable descriptions of content.
+
+**Configurations:** editable values and selected variations.
+
+**Runtime instances:** actual objects, characters, and entities currently existing in a world.
+
+For example:
+
+A chair definition describes its appearance, interaction capabilities, animations, and placement rules.
+
+A chair configuration describes its color, selected fabric, and customization options.
+
+A runtime chair instance represents the specific chair placed in a particular room, with its own state and position.
+
+Do not mix these concepts.
+
+## 2.2 Suggested technology
+
+Start by evaluating the following candidate stack:
+
+- TypeScript.
+- React 19.
+- Vite.
+- Phaser 3 for 2D scene rendering and interaction, subject to a technical validation spike.
+- IndexedDB for local persistence.
+- CSS/Tailwind for interface development, if appropriate.
+- Vitest or equivalent for automated tests.
+
+React should own application interfaces, menus, editors, inventory, character creation, settings, and developer tools.
+
+The game rendering layer should own:
+
+- Scene rendering.
+- Sprite composition.
+- Character positioning.
+- Animation playback.
+- Object hit testing.
+- Scene camera.
+- Depth ordering.
+- World interaction.
+
+Keep the game domain independent from React and the rendering engine wherever practical.
+
+Do not force Phaser into every system. Before committing, build a small technical comparison between Phaser and a lightweight custom Canvas renderer for the specific needs of this project.
+
+The comparison must evaluate:
+- Sprite composition.
+- Depth sorting.
+- Animation.
+- Drag and drop.
+- Interactive hitboxes.
+- Scene management.
+- Performance.
+- Asset loading.
+- Developer tooling.
+- Long-term maintainability.
+
+Make a decision based on the actual game requirements, not personal preference.
+
+## 2.3 Avoid overengineering
+
+A previous development lesson is particularly important:
+
+Do not build a universal game engine, generalized framework, dependency injection system, or complex editor before validating the actual gameplay experience.
+
+Avoid:
+- Excessive abstraction.
+- Duplicate representations of the same concept.
+- Unimplemented scaffolding.
+- Large systems with no current gameplay use.
+- Premature multiplayer architecture.
+- Generic systems that are more complicated than their actual use case.
+
+Build real, testable features.
+
+Each system should have a concrete reason to exist.
+
+The project should evolve through working vertical slices.
+
+---
+
+# 3. TWO MAJOR TOOL ECOSYSTEMS
+
+The game must have two substantial editing environments.
+
+These are equally important long-term product pillars.
+
+## 3.1 Player-facing creation tools
+
+The player should have a comprehensive collection of creative tools.
+
+### A. Character Creator
+
+Support:
+
+- Creating new characters.
+- Duplicating characters.
+- Editing existing characters.
+- Deleting characters.
+- Selecting body proportions and silhouettes.
+- Skin tone variations.
+- Face shapes.
+- Eye shapes and colors.
+- Eyebrows.
+- Mouths.
+- Noses, where appropriate to the art direction.
+- Hair styles.
+- Hair colors.
+- Facial hair, where appropriate.
+- Clothing.
+- Shoes.
+- Hats.
+- Glasses.
+- Accessories.
+- Layered outfits.
+- Outfit presets.
+- Custom outfit combinations.
+- Character names.
+- Personality descriptors.
+- Optional character preferences.
+
+Character customization should be modular and compositional.
+
+Do not generate every possible character as a separate complete image.
+
+Develop a layered character system with compatible body bases, hair, facial features, clothing, accessories, and animation poses.
+
+Research how to maintain visual consistency when combining these layers.
+
+### B. Character Wardrobe
+
+A dedicated interface for:
+
+- Browsing clothing.
+- Categorizing items.
+- Filtering items.
+- Previewing combinations.
+- Saving outfits.
+- Changing outfits.
+- Unlocking or adding content.
+- Managing owned content.
+
+The wardrobe should eventually support a large catalogue.
+
+### C. World and Location Editor
+
+Allow players to:
+
+- Create locations.
+- Duplicate locations.
+- Create rooms.
+- Add floors and walls.
+- Customize room appearance.
+- Place furniture.
+- Move objects.
+- Rotate objects.
+- Duplicate objects.
+- Delete objects.
+- Reorganize spaces.
+- Change object variants.
+- Customize colors and materials.
+- Save room presets.
+- Create homes and businesses.
+- Revisit and edit locations.
+
+Design the placement system around intuitive interaction rather than technical editor terminology.
+
+### D. Object Interaction
+
+Objects should support multiple capabilities.
+
+Examples:
+
+A sofa might support:
+- Sitting.
+- Sleeping.
+- Reading.
+- Talking.
+- Watching television.
+- Sharing a seat.
+
+A refrigerator might support:
+- Opening.
+- Closing.
+- Storing items.
+- Taking food.
+- Placing food.
+- Inspecting contents.
+
+A wardrobe might support:
+- Opening.
+- Browsing clothes.
+- Changing outfits.
+- Storing accessories.
+
+A sink might support:
+- Washing hands.
+- Washing objects.
+- Cleaning.
+- Interacting with water.
+
+Interactions should be reusable, composable, and driven by definitions.
+
+Avoid implementing each object as a completely separate hardcoded interaction system.
+
+### E. Relationships
+
+Players should be able to define relationships between characters.
+
+Explore:
+
+- Family relationships.
+- Friendship.
+- Romantic relationships.
+- Roommates.
+- Colleagues.
+- Neighbors.
+- Custom relationship labels.
+
+Relationship configuration should be editable and should influence optional autonomous behavior.
+
+Do not introduce unnecessary relationship statistics or numerical affection meters unless they genuinely improve the experience.
+
+### F. Routine and Scene Creator
+
+Allow players to define:
+
+- Daily schedules.
+- Activities.
+- Character roles.
+- Locations.
+- Repeated behaviors.
+- Scene presets.
+- Situations.
+- Character interactions.
+
+Support optional autonomy.
+
+Players should be able to directly control characters or let them execute routines.
+
+Routine behavior must have graceful fallback rules.
+
+For example:
+- If a character cannot reach a chair, they should select an alternative activity or remain idle.
+- If an object is unavailable, the routine should not freeze.
+- If a location changes, the routine should recover where possible.
+
+### G. Multiple Worlds and Saves
+
+Support:
+
+- Multiple independent worlds.
+- World naming.
+- Save slots.
+- Room and location persistence.
+- Character persistence.
+- Object persistence.
+- Routine persistence.
+- World duplication.
+- Import/export preparation.
+
+Sharing creations can be introduced later, but data structures should not make it unnecessarily difficult.
+
+---
+
+## 3.2 Developer-facing Content Workbench
+
+Build a substantial developer environment inspired by the practical tooling philosophy of Signal Breacher and Stratawild.
+
+This is not the same as the player-facing editor.
+
+It should make content production, debugging, and validation significantly faster.
+
+### A. Definition Editor
+
+Create and edit:
+
+- Character definitions.
+- Body configurations.
+- Clothing definitions.
+- Hair definitions.
+- Accessory definitions.
+- Object definitions.
+- Furniture definitions.
+- Location definitions.
+- Room definitions.
+- Interaction definitions.
+- Animation definitions.
+- Routine definitions.
+- Behavior definitions.
+
+Support validation, previewing, and schema inspection.
+
+### B. Object Inspector
+
+For each object, display:
+
+- Stable ID.
+- Name.
+- Category.
+- Description.
+- Asset references.
+- Dimensions.
+- Placement rules.
+- Interaction capabilities.
+- Animation references.
+- Anchor points.
+- Collision and interaction bounds.
+- Visual variants.
+- Customization options.
+- Tags.
+- Dependencies.
+
+Allow live modification during development.
+
+### C. Character Inspector
+
+Inspect:
+
+- Character composition.
+- Body configuration.
+- Clothing layers.
+- Facial features.
+- Animation state.
+- Current activity.
+- Current routine.
+- Position.
+- Interaction target.
+- Current relationships.
+- Available actions.
+
+Allow the developer to modify character properties and preview changes immediately.
+
+### D. Animation Editor
+
+Create an interface to inspect and configure:
+
+- Animation sequences.
+- Frame timing.
+- Sprite references.
+- Looping.
+- Animation states.
+- Transition rules.
+- Directional variations.
+- Animation anchors.
+- Character attachment points.
+- Object interaction positions.
+
+The editor should help diagnose inconsistent sprite alignment.
+
+### E. Anchor and Hitbox Editor
+
+This is particularly important.
+
+Support visual editing of:
+
+- Character feet anchors.
+- Hand attachment points.
+- Head anchors.
+- Object interaction points.
+- Placement bounds.
+- Interaction zones.
+- Collision bounds.
+- Depth sorting reference points.
+
+Show these points as debug overlays.
+
+### F. Asset Registry
+
+Create a searchable registry of all visual assets.
+
+Include:
+
+- Asset ID.
+- File path.
+- Category.
+- Dimensions.
+- Transparency.
+- Animation status.
+- Variants.
+- Source batch.
+- Related definitions.
+- Usage references.
+- Validation status.
+
+The registry must detect missing references and unused assets.
+
+### G. Behavior and Interaction Editor
+
+Allow inspection and configuration of:
+
+- Available actions.
+- Required conditions.
+- Required object capabilities.
+- Character state requirements.
+- Animation references.
+- Interaction duration.
+- Resulting state changes.
+- Possible failure conditions.
+
+Prefer explicit, inspectable behavior definitions over opaque behavior logic.
+
+### H. Content Package System
+
+Prepare a system for:
+
+- Exporting content packages.
+- Importing content packages.
+- Validating package contents.
+- Resolving dependencies.
+- Detecting duplicate IDs.
+- Reporting missing assets.
+- Supporting version compatibility.
+
+Content packages should eventually allow custom community content.
+
+Do not implement online mod distribution prematurely.
+
+### I. Runtime Debugger
+
+Provide tools for:
+
+- Inspecting character state.
+- Inspecting routine execution.
+- Inspecting interaction availability.
+- Pausing simulation.
+- Stepping through behavior.
+- Teleporting characters.
+- Resetting states.
+- Inspecting scene hierarchy.
+- Viewing event logs.
+- Detecting invalid references.
+- Testing object interactions.
+
+A developer should be able to understand why a character is not performing an action.
+
+---
+
+# 4. ART DIRECTION — A MAJOR PRODUCTION PRIORITY
+
+Do not settle for a generic cute mobile-game aesthetic.
+
+We need deep exploration of 2D art suitable for a very large catalogue.
+
+## 4.1 Explore visual directions
+
+Develop at least five original art-direction proposals.
+
+Explore combinations of:
+
+- Hand-painted digital illustration.
+- Soft gouache.
+- Colored pencil.
+- Stylized ink outlines.
+- Cut-paper illustration.
+- Storybook illustration.
+- Soft watercolor.
+- Clean vector-like shapes.
+- Textured 2D illustration.
+- Contemporary children's publishing illustration.
+- Cozy editorial illustration.
+- Handmade miniature-dollhouse aesthetics.
+
+For each proposal, provide:
+
+1. Visual description.
+2. Color palette.
+3. Character proportions.
+4. Facial expression style.
+5. Outline treatment.
+6. Shading treatment.
+7. Texture treatment.
+8. Object design language.
+9. Interior design language.
+10. UI compatibility.
+11. Asset production difficulty.
+12. Suitability for character layering.
+13. Suitability for animation.
+14. Risk of visual inconsistency across hundreds of assets.
+
+Generate visual exploration prompts for Google Flow.
+
+Do not finalize the style based on a single character illustration.
+
+Test each direction using:
+- A character.
+- A room.
+- A chair.
+- A plant.
+- A clothing item.
+- A food item.
+- A UI panel.
+- A small icon set.
+
+Evaluate how cohesive they look together.
+
+## 4.2 Visual consistency rules
+
+Once the art direction is selected, define a complete visual specification.
+
+Include:
+
+- Master palette.
+- Secondary palette.
+- Material palette.
+- Outline thickness.
+- Shadow rules.
+- Lighting rules.
+- Shape language.
+- Character proportions.
+- Object proportions.
+- Perspective rules.
+- Texture density.
+- Edge treatment.
+- Rendering resolution.
+- Sprite scale.
+- Transparent background requirements.
+- Asset padding.
+- Anchor conventions.
+- Layer ordering.
+- Naming conventions.
+
+All generated assets must belong to the same visual universe.
+
+Do not allow Flow to independently reinterpret the art style for each batch.
+
+Use reference images and style guides consistently.
+
+## 4.3 Asset compositional rules
+
+Characters must be built from compatible layers.
+
+Define a standard character layering order.
+
+For example:
+
+1. Rear accessories.
+2. Rear hair.
+3. Back clothing.
+4. Body.
+5. Arms behind torso.
+6. Legs.
+7. Shoes.
+8. Main clothing.
+9. Neck and facial layers.
+10. Front hair.
+11. Front accessories.
+12. Held objects.
+
+The final order must be evaluated and adjusted according to the selected art style.
+
+Define attachment points and compatibility constraints.
+
+Clothing must fit the body silhouettes it supports.
+
+Hair must fit compatible head shapes.
+
+Accessories must have consistent attachment anchors.
+
+Do not assume that arbitrary combinations of separately generated images will automatically align.
+
+Design the asset system to accommodate explicit compatibility metadata.
+
+---
+
+# 5. GOOGLE FLOW / NANO BANANA ASSET PIPELINE
+
+Asset production through Google Flow is a central part of this project.
+
+Treat Flow as an external art-production tool.
+
+The codebase must not depend on Flow being available at runtime.
+
+Create a repeatable process:
+
+**Art direction → reference generation → asset batch generation → visual inspection → extraction → normalization → validation → registry integration → in-game preview.**
+
+## 5.1 Asset generation requirements
+
+Produce assets individually whenever they need independent runtime manipulation.
+
+Do not generate an entire room as one flattened image when its furniture, characters, or decorations must be interactive.
+
+Do not create contact sheets as final production assets.
+
+Contact sheets may be used for visual review, but each production asset must be independently exportable.
+
+For each generated asset, define:
+
+- Asset ID.
+- Filename.
+- Category.
+- Intended use.
+- Dimensions.
+- Aspect ratio.
+- Transparency requirements.
+- Pivot/anchor information.
+- Animation requirements.
+- Compatibility requirements.
+- Expected variants.
+- Flow prompt.
+- Reference images.
+- Post-processing instructions.
+- Acceptance criteria.
+
+Use consistent file naming.
+
+Example:
+
+`character_body_base_01.png`
+
+`character_hair_short_wavy_03.png`
+
+`clothing_top_sweater_02.png`
+
+`furniture_sofa_2seat_01.png`
+
+`ui_panel_wood_warm_01.png`
+
+## 5.2 Flow prompting standards
+
+Every Flow prompt must explicitly state:
+
+- Original artwork.
+- Intended asset type.
+- Art direction.
+- Camera/viewpoint.
+- Composition.
+- Scale.
+- Lighting.
+- Outline and shading rules.
+- Background requirements.
+- Transparency requirements, when applicable.
+- What must be included.
+- What must not be included.
+- Whether text is forbidden.
+- Whether multiple independent outputs are requested.
+- Consistency with provided references.
+
+For asset batches, ask Flow to generate a collection of independent images.
+
+Do not rely on Flow to create perfect production-ready sprite sheets with uniform cell boundaries unless that has been tested.
+
+When requesting multiple outputs, each output must be a distinct usable asset, not multiple objects combined into a single composition.
+
+If Flow cannot reliably produce a required technical format, generate the artwork and use a deterministic post-processing step.
+
+## 5.3 Master reference assets
+
+Before mass production, generate:
+
+- Master character.
+- Character front-facing reference.
+- Character side-facing reference.
+- Character back-facing reference.
+- Neutral character pose.
+- Multiple facial expressions.
+- Master room.
+- Master furniture set.
+- Master object set.
+- Master clothing set.
+- Master UI panel.
+- Master UI button.
+- Master icon set.
+
+These references must establish visual consistency for all subsequent batches.
+
+## 5.4 Production batches
+
+Create a comprehensive Flow prompt catalogue.
+
+Do not stop after generating a few sample assets.
+
+The catalogue must cover all game systems and include individual, ready-to-paste prompts.
+
+Organize the production into the following batches.
+
+### Batch 00 — Art Direction Exploration
+
+Generate competing visual styles.
+
+Include characters, objects, rooms, and UI examples for each direction.
+
+### Batch 01 — Master Style References
+
+Generate definitive references for the chosen art direction.
+
+### Batch 02 — Character Body Bases
+
+Generate compatible body silhouettes and proportions.
+
+Explore:
+- Different body shapes.
+- Different heights.
+- Different proportions.
+- Different age representations appropriate for an all-ages fictional game.
+- Front, side, and back views.
+- Neutral poses.
+
+Avoid generating dozens of arbitrary unrelated complete characters.
+
+The body bases must support modular clothing.
+
+### Batch 03 — Faces and Expressions
+
+Generate:
+
+- Eye shapes.
+- Eye colors.
+- Eyebrows.
+- Mouth shapes.
+- Facial expressions.
+- Blush variations.
+- Optional facial details.
+
+All facial features must be compatible with the master head references.
+
+### Batch 04 — Hairstyles
+
+Generate a large collection of:
+
+- Short hair.
+- Long hair.
+- Curly hair.
+- Wavy hair.
+- Straight hair.
+- Braids.
+- Ponytails.
+- Buns.
+- Bob cuts.
+- Fringes.
+- Unusual and playful hairstyles.
+- Hair accessories.
+
+Include front and rear hair layers where required.
+
+### Batch 05 — Clothing: Everyday
+
+Generate a substantial wardrobe:
+
+- Shirts.
+- T-shirts.
+- Sweaters.
+- Hoodies.
+- Jackets.
+- Dresses.
+- Skirts.
+- Pants.
+- Shorts.
+- Leggings.
+- Socks.
+- Shoes.
+- Slippers.
+
+### Batch 06 — Clothing: Specialized Collections
+
+Generate:
+
+- School-inspired outfits.
+- Work outfits.
+- Sportswear.
+- Sleepwear.
+- Rainwear.
+- Winter clothing.
+- Summer clothing.
+- Formal clothing.
+- Party outfits.
+- Fantasy-inspired costumes.
+- Seasonal outfits.
+- Cultural and regional fashion-inspired designs handled respectfully and originally.
+
+### Batch 07 — Accessories
+
+Generate:
+
+- Glasses.
+- Hats.
+- Hair accessories.
+- Bags.
+- Jewelry.
+- Watches.
+- Scarves.
+- Gloves.
+- Backpacks.
+- Headphones.
+- Small wearable objects.
+
+### Batch 08 — Character Animations
+
+Develop animation assets for:
+
+- Idle.
+- Walking.
+- Running.
+- Sitting.
+- Standing up.
+- Sleeping.
+- Waving.
+- Talking.
+- Laughing.
+- Crying.
+- Surprised reactions.
+- Holding objects.
+- Eating.
+- Drinking.
+- Reading.
+- Using a phone.
+- Interacting with furniture.
+
+Include the required directional and state variations.
+
+Evaluate whether animations should use sprite sequences, frame-based animation, or a hybrid system.
+
+### Batch 09 — Character Held Objects
+
+Generate items that characters can hold independently:
+
+- Cups.
+- Plates.
+- Food.
+- Toys.
+- Books.
+- Phones.
+- Bags.
+- Tools.
+- Cleaning items.
+- Small decorations.
+
+Ensure hand attachment compatibility.
+
+### Batch 10 — Furniture: Living Spaces
+
+Generate:
+
+- Sofas.
+- Armchairs.
+- Chairs.
+- Tables.
+- Coffee tables.
+- Shelves.
+- Cabinets.
+- Television units.
+- Rugs.
+- Lamps.
+- Curtains.
+- Plants.
+- Storage furniture.
+- Decorative objects.
+
+### Batch 11 — Furniture: Bedrooms
+
+Generate:
+
+- Beds.
+- Bunk beds.
+- Nightstands.
+- Desks.
+- Wardrobes.
+- Dressers.
+- Mirrors.
+- Bedside lamps.
+- Bedding variations.
+- Bedroom decorations.
+
+### Batch 12 — Furniture: Kitchens
+
+Generate:
+
+- Refrigerators.
+- Ovens.
+- Stoves.
+- Microwaves.
+- Sinks.
+- Cabinets.
+- Countertops.
+- Dining tables.
+- Kitchen chairs.
+- Appliances.
+- Utensils.
+- Food storage.
+
+### Batch 13 — Furniture: Bathrooms
+
+Generate:
+
+- Bathtubs.
+- Showers.
+- Sinks.
+- Toilets.
+- Mirrors.
+- Bathroom cabinets.
+- Towels.
+- Laundry baskets.
+- Bathroom accessories.
+
+### Batch 14 — Establishments and Businesses
+
+Generate content for:
+
+- Cafés.
+- Restaurants.
+- Grocery stores.
+- Clothing shops.
+- Hair salons.
+- Offices.
+- Schools.
+- Clinics.
+- Pet shops.
+- Bakeries.
+- Creative studios.
+- Community spaces.
+
+Each establishment must have its own recognizable visual identity.
+
+### Batch 15 — Food and Consumables
+
+Generate:
+
+- Fruits.
+- Vegetables.
+- Meals.
+- Snacks.
+- Desserts.
+- Drinks.
+- Ingredients.
+- Food packaging.
+- Kitchen utensils.
+
+Food should be independently manipulable.
+
+### Batch 16 — Pets and Animals
+
+Generate:
+
+- Dogs.
+- Cats.
+- Rabbits.
+- Birds.
+- Fish.
+- Small pets.
+- Pet accessories.
+- Pet beds.
+- Pet toys.
+- Feeding objects.
+
+Include multiple poses and expressions.
+
+### Batch 17 — Plants and Decorations
+
+Generate:
+
+- Indoor plants.
+- Outdoor plants.
+- Flowers.
+- Trees.
+- Vases.
+- Pictures.
+- Posters.
+- Decorative lights.
+- Clocks.
+- Books.
+- Collectibles.
+- Seasonal decorations.
+
+### Batch 18 — Room Construction and Architecture
+
+Generate modular:
+
+- Walls.
+- Floors.
+- Windows.
+- Doors.
+- Stairs.
+- Railings.
+- Room dividers.
+- Exterior walls.
+- Roof elements.
+- Architectural decorations.
+
+These must be composable rather than flattened into complete rooms.
+
+### Batch 19 — Locations and Environment Elements
+
+Generate:
+
+- Streets.
+- Sidewalks.
+- Parks.
+- Gardens.
+- Building exteriors.
+- Shops.
+- Public spaces.
+- Interior background elements.
+- Environmental decorations.
+
+### Batch 20 — UI Visual Assets
+
+Generate a coherent UI asset library.
+
+Include:
+
+- Main menu background.
+- Dialog panels.
+- Modal panels.
+- Window frames.
+- Tab backgrounds.
+- Buttons.
+- Selected buttons.
+- Disabled buttons.
+- Toggle backgrounds.
+- Slider tracks.
+- Slider handles.
+- Scrollbar elements.
+- Dropdown backgrounds.
+- Dropdown item backgrounds.
+- Tooltips.
+- Notification panels.
+- Inventory slots.
+- Character cards.
+- Item cards.
+- Category icons.
+- Loading indicators.
+- Decorative dividers.
+- Panel headers.
+- Close and back button artwork.
+
+### Batch 21 — Nine-Slice UI Library
+
+This batch is especially important.
+
+Create reusable nine-slice textures for:
+
+- Main panels.
+- Secondary panels.
+- Small popups.
+- Large dialogs.
+- Tooltips.
+- Buttons.
+- Input fields.
+- Dropdowns.
+- Inventory slots.
+- Item cards.
+- Tabs.
+- Notifications.
+
+Each texture must be designed specifically for nine-slice scaling.
+
+Requirements:
+
+- Corners must remain visually intact.
+- Edges must scale or repeat without visible seams.
+- Center regions must be safe to stretch.
+- No essential decoration should exist in stretchable areas.
+- No text.
+- No embedded controls.
+- No shadows extending beyond the asset boundaries unless explicitly intended.
+- Transparent background where appropriate.
+
+Generate normal, hover, pressed, selected, and disabled visual states where required.
+
+Do not use one giant nine-slice image for every UI component.
+
+Create a coherent family of reusable assets.
+
+### Batch 22 — UI Bars and Controls
+
+Generate visual assets for:
+
+- Horizontal bars.
+- Vertical bars.
+- Progress bars.
+- Loading bars.
+- Slider tracks.
+- Slider handles.
+- Scrollbars.
+- Selection indicators.
+- Tab indicators.
+- Toggle controls.
+- Checkboxes.
+- Radio buttons.
+- Dropdown arrows.
+- Expand/collapse indicators.
+- Numeric input decorations.
+
+The controls must remain visually consistent with the chosen interface direction.
+
+### Batch 23 — UI Icons
+
+Generate a large icon family covering:
+
+- Characters.
+- Wardrobe.
+- Hair.
+- Clothing.
+- Accessories.
+- Locations.
+- Rooms.
+- Furniture.
+- Objects.
+- Inventory.
+- Pets.
+- Relationships.
+- Routines.
+- Save management.
+- Settings.
+- Audio.
+- Display.
+- Editing.
+- Debugging.
+
+Prefer simple, readable icons.
+
+Where possible, implement simple UI symbols as SVG or CSS instead of raster artwork.
+
+### Batch 24 — Special Effects and Feedback
+
+Generate:
+
+- Small sparkle effects.
+- Hearts.
+- Stars.
+- Dust.
+- Confetti.
+- Interaction feedback.
+- Selection highlights.
+- Subtle decorative particles.
+- Celebration effects.
+
+Avoid effects that compromise readability.
+
+### Batch 25 — Seasonal and Themed Content
+
+Generate reusable seasonal content collections:
+
+- Spring.
+- Summer.
+- Autumn.
+- Winter.
+- Holidays.
+- Birthdays.
+- Parties.
+- School events.
+- Special occasions.
+
+Each collection should introduce new assets without requiring changes to the core systems.
+
+### Batch 26 — Additional Expansion Packs
+
+Design future asset packs for:
+
+- New locations.
+- New businesses.
+- New furniture collections.
+- New clothing collections.
+- New pets.
+- New character customization options.
+- New hobbies.
+- New professions.
+- New activities.
+- New themed environments.
+
+This catalogue should be expandable indefinitely.
+
+---
+
+# 6. UI/UX DESIGN REQUIREMENTS
+
+The game should have a cohesive, polished, approachable interface.
+
+Do not copy Toca Boca's UI.
+
+Explore an original visual language that fits the selected art direction.
+
+## 6.1 Main interface
+
+Design:
+
+- Main menu.
+- World selection.
+- World creation.
+- Location selection.
+- Character management.
+- Character creator.
+- Wardrobe.
+- Object inventory.
+- Room editor.
+- Relationship editor.
+- Routine editor.
+- Scene management.
+- Save management.
+- Settings.
+
+## 6.2 Editor interactions
+
+Support:
+
+- Drag and drop.
+- Contextual actions.
+- Selection.
+- Multi-selection where appropriate.
+- Undo.
+- Redo.
+- Duplicate.
+- Delete.
+- Rotate.
+- Move.
+- Layer ordering.
+- Object locking.
+- Object grouping where appropriate.
+- Search.
+- Filtering.
+- Category navigation.
+
+Provide keyboard shortcuts where useful, without making the game dependent on keyboard interaction.
+
+## 6.3 UI architecture
+
+The interface should be composed from reusable components.
+
+Create a design system with:
+
+- Color tokens.
+- Typography.
+- Spacing.
+- Border radii.
+- Shadows.
+- Component states.
+- Nine-slice texture definitions.
+- Icon conventions.
+- Responsive rules.
+
+Separate visual artwork from functional UI behavior.
+
+A button's functionality must not depend on a generated image.
+
+Generated artwork supplies the visual treatment; React and CSS handle interaction and accessibility.
+
+---
+
+# 7. CONTENT AND INTERACTION ARCHITECTURE
+
+The game will eventually contain hundreds or thousands of visual assets.
+
+The underlying content architecture must support this.
+
+## 7.1 Definitions
+
+Design stable schemas for:
+
+- Characters.
+- Body parts.
+- Clothing.
+- Accessories.
+- Hairstyles.
+- Objects.
+- Furniture.
+- Food.
+- Pets.
+- Locations.
+- Rooms.
+- Interactions.
+- Animations.
+- Behaviors.
+- Routines.
+- Relationships.
+
+Every definition should have a stable ID.
+
+## 7.2 Capabilities and actions
+
+Objects should expose capabilities.
+
+For example:
+
+A chair can expose:
+- Sit.
+- Stand.
+- Place item.
+- Move.
+
+A bed can expose:
+- Sit.
+- Sleep.
+- Rest.
+- Place item.
+
+Characters should be able to discover available actions from the selected object.
+
+An action should describe:
+- Requirements.
+- Target.
+- Preconditions.
+- Animation.
+- Duration.
+- Result.
+- Failure behavior.
+
+This architecture must remain inspectable and understandable.
+
+## 7.3 Interaction composition
+
+Avoid unique hardcoded behavior for every furniture item.
+
+Instead, build a reusable interaction vocabulary.
+
+For example:
+
+- Sit.
+- Stand.
+- Pick up.
+- Put down.
+- Open.
+- Close.
+- Wear.
+- Remove.
+- Eat.
+- Drink.
+- Read.
+- Sleep.
+- Talk.
+- Clean.
+- Wash.
+- Play.
+- Pet.
+- Use.
+
+Combine these capabilities to define richer objects.
+
+---
+
+# 8. WORLD AND SCENE MODEL
+
+The world should be built from locations, rooms, and independent entities.
+
+Research and define:
+
+- Room composition.
+- Room boundaries.
+- Character navigation.
+- Object placement.
+- Depth sorting.
+- Scene transitions.
+- Multi-room locations.
+- Camera behavior.
+- Character spawning.
+- Character movement.
+- Interaction reach.
+- Object occlusion.
+- Layer ordering.
+
+The game is not a tile-based survival world.
+
+Do not reuse Stratawild's terrain generation or mining architecture without a concrete reason.
+
+The room-based scene model should be designed for a large collection of independently editable objects.
+
+---
+
+# 9. PERSISTENCE
+
+Use IndexedDB or an equivalent appropriate local storage system.
+
+Persist:
+
+- Worlds.
+- Locations.
+- Rooms.
+- Characters.
+- Character customization.
+- Relationships.
+- Objects.
+- Object positions.
+- Object customization.
+- Routines.
+- Scene presets.
+- Player settings.
+
+Define:
+
+- Schema versions.
+- Migration rules.
+- Stable IDs.
+- Save validation.
+- Recovery from invalid data.
+- Backup and export.
+- Import validation.
+
+Do not serialize transient runtime objects directly.
+
+Persist domain-level data and reconstruct runtime instances when loading.
+
+---
+
+# 10. TESTING AND QUALITY
+
+Use automated tests for domain logic.
+
+Test:
+
+- Character composition.
+- Clothing compatibility.
+- Object placement.
+- Object capabilities.
+- Interaction validation.
+- Relationship persistence.
+- Routine execution.
+- Routine fallback behavior.
+- Save/load.
+- Migration.
+- Asset references.
+- Content package validation.
+
+Use deterministic simulation where appropriate.
+
+The developer workbench should make runtime failures inspectable.
+
+Do not treat a successful build as proof that a feature works.
+
+A feature is complete only when it has:
+- Working implementation.
+- Relevant tests.
+- Functional UI.
+- Persistence when applicable.
+- Documentation.
+- Validation in the actual game.
+
+---
+
+# 11. PRODUCTION STRATEGY
+
+This project is ambitious. Do not attempt to implement the entire game in one pass.
+
+However, do not interpret incremental implementation as a reason to ignore the final scale.
+
+The architecture and production plan must anticipate a large content catalogue.
+
+## Phase 0 — Research and Product Definition
+
+Produce:
+
+- Genre analysis.
+- Competitor analysis.
+- Market positioning.
+- Audience definition.
+- Monetization exploration.
+- Product risks.
+- Production feasibility.
+- Asset production estimates.
+- Technical risk analysis.
+
+Study Toca Boca World and Avatar World as references, along with relevant cozy life-simulation and dollhouse games.
+
+Distinguish verified information from estimates.
+
+Do not assume that a successful competitor's revenue is representative of a new indie project.
+
+Consider a monetization model based on:
+- Free core experience with optional content packs.
+- Premium base game with expansions.
+- Other ethical models suitable for an all-ages audience.
+
+Avoid manipulative monetization, intrusive advertisements, pressure mechanics, and paid random rewards.
+
+If online sharing or social functionality is introduced later, investigate child safety, privacy, moderation, and applicable platform requirements.
+
+## Phase 1 — Art Direction and Technical Validation
+
+Complete:
+
+- Art style exploration.
+- Master references.
+- UI visual exploration.
+- Rendering technology comparison.
+- Character composition test.
+- Object interaction test.
+- Nine-slice UI test.
+- Asset import pipeline test.
+
+Do not begin mass asset production until the visual direction and technical requirements are sufficiently validated.
+
+## Phase 2 — Core Vertical Slice
+
+Implement a real playable environment.
+
+The first vertical slice should demonstrate:
+
+1. One complete room.
+2. A character.
+3. Character customization.
+4. Basic character movement.
+5. A selection of furniture.
+6. Multiple working object interactions.
+7. Drag-and-drop object placement.
+8. Basic character editing.
+9. Save and load.
+10. A functional developer inspector.
+
+The room should feel like a small version of the final game, not a technical test scene.
+
+## Phase 3 — Creation Tools
+
+Expand:
+
+- Character creator.
+- Wardrobe.
+- Room editor.
+- Object customization.
+- Relationships.
+- Routine editor.
+- Scene presets.
+
+## Phase 4 — Content Production
+
+Expand the Flow asset catalogue systematically.
+
+Build a repeatable process for producing, validating, integrating, and testing large asset batches.
+
+## Phase 5 — World Expansion
+
+Add:
+
+- More rooms.
+- More locations.
+- Establishments.
+- More furniture.
+- More clothing.
+- More characters.
+- Pets.
+- More interactions.
+- More routines.
+- Seasonal collections.
+
+## Phase 6 — Distribution and Long-Term Expansion
+
+Investigate:
+- Desktop release.
+- Mobile release.
+- Cross-platform saves.
+- Content packages.
+- Community-created content.
+- Optional creation sharing.
+
+Do not introduce multiplayer unless there is a clear product justification.
+
+---
+
+# 12. REQUIRED PROJECT DOCUMENTATION
+
+Create and maintain these documents in the repository:
+
+1. `README.md` — project overview and setup.
+2. `docs/GAME_DESIGN.md` — full game vision and gameplay design.
+3. `docs/PRODUCT_STRATEGY.md` — audience, positioning, competitors, monetization.
+4. `docs/ART_DIRECTION.md` — selected visual identity and reference rules.
+5. `docs/ASSET_PRODUCTION_GUIDE.md` — complete asset pipeline.
+6. `docs/FLOW_PROMPT_CATALOG.md` — ready-to-paste Flow prompts organized by batch.
+7. `docs/ASSET_CATALOG.md` — planned and completed asset inventory.
+8. `docs/CHARACTER_SYSTEM.md` — character composition and customization.
+9. `docs/INTERACTION_SYSTEM.md` — object capabilities and actions.
+10. `docs/SCENE_SYSTEM.md` — rooms, objects, movement, rendering.
+11. `docs/PLAYER_TOOLS.md` — player-facing creation tools.
+12. `docs/DEVELOPER_WORKBENCH.md` — internal creation and debugging tools.
+13. `docs/ARCHITECTURE.md` — system boundaries and data flow.
+14. `docs/PERSISTENCE.md` — save format and migrations.
+15. `docs/ROADMAP.md` — phased implementation.
+16. `docs/TECHNICAL_DECISIONS.md` — architectural decisions and rationale.
+
+Keep these documents synchronized with actual implementation.
+
+Do not document hypothetical features as implemented.
+
+---
+
+# 13. REQUIRED FLOW PROMPT CATALOG FORMAT
+
+The Flow prompt catalogue is a major deliverable.
+
+For every production batch, include:
+
+### Batch information
+- Batch ID.
+- Batch name.
+- Purpose.
+- Dependencies.
+- Required references.
+- Expected asset categories.
+- Estimated number of outputs.
+- Production priority.
+
+### Ready-to-paste prompt
+Write the actual complete prompt for Google Flow.
+
+Do not write vague instructions such as "generate some furniture."
+
+The prompt must specify the intended output and visual consistency requirements.
+
+### Asset manifest
+Include:
+- Stable asset ID.
+- Filename.
+- Category.
+- Intended dimensions.
+- Transparent background requirement.
+- Runtime use.
+- Variants.
+- Related definitions.
+
+### Quality checklist
+Include:
+- Visual consistency.
+- Transparency.
+- Cropping.
+- Silhouette readability.
+- Correct perspective.
+- Scale consistency.
+- Anchor compatibility.
+- Naming correctness.
+- No unwanted text.
+- No merged objects.
+
+### Integration instructions
+Explain how the generated assets enter the game.
+
+The prompts should be ready to paste into Flow without requiring the developer to reconstruct the missing instructions.
+
+For character assets, explicitly address layer compatibility.
+
+For UI assets, explicitly address nine-slice requirements.
+
+For animations, explicitly address frame consistency and alignment.
+
+For architecture, explicitly address modularity and edge compatibility.
+
+For objects, explicitly address independent use and transparent backgrounds.
+
+---
+
+# 14. IMPORTANT NINE-SLICE PRODUCTION SPECIFICATION
+
+Do not treat nine-slice UI as an afterthought.
+
+Create a dedicated visual and technical specification.
+
+For each nine-slice asset, define:
+
+- Source image dimensions.
+- Left border.
+- Right border.
+- Top border.
+- Bottom border.
+- Stretchable center.
+- Whether edges stretch or tile.
+- Whether corners contain decoration.
+- Minimum supported dimensions.
+- Intended component types.
+
+Generate multiple visual families:
+
+1. Warm illustrated panels.
+2. Soft rounded panels.
+3. Wooden or handcrafted panels.
+4. Fabric or paper-inspired panels.
+5. Neutral utility panels.
+6. Decorative modal panels.
+
+Each family should have a coherent collection of buttons, dropdowns, tabs, inputs, slots, and panels.
+
+A single panel should not be reused indiscriminately for all interface elements.
+
+The final UI should look like a designed product, not a generic HTML interface with decorative images attached.
+
+---
+
+# 15. FIRST EXECUTION TASKS
+
+Start by inspecting the current project workspace and existing repository files.
+
+Do not assume an empty repository.
+
+If the developer provides a repository, inspect its actual state before modifying it.
+
+Identify:
+- Existing code.
+- Existing dependencies.
+- Existing documentation.
+- Existing assets.
+- Existing conventions.
+- Existing tests.
+- Existing implementation constraints.
+
+Do not overwrite working code simply to impose a preferred architecture.
+
+Then execute the following tasks in order.
+
+### Task 1 — Product Definition
+
+Create a detailed product specification.
+
+Explain what the game is, what makes it different, and what its essential creative loop looks like.
+
+### Task 2 — Art Direction Exploration
+
+Develop the five visual directions and their Flow prompts.
+
+Generate the necessary reference assets to compare them.
+
+Do not finalize the style without reviewing how characters, rooms, furniture, and UI work together.
+
+### Task 3 — Technical Validation
+
+Create a minimal technical spike that demonstrates:
+
+- Character sprite composition.
+- A room.
+- Multiple independent objects.
+- Character movement.
+- Depth sorting.
+- Object selection.
+- Drag and drop.
+- A working interaction.
+- Nine-slice UI.
+
+Document the rendering decision.
+
+### Task 4 — Asset Pipeline
+
+Define the asset registry, manifest conventions, import process, validation rules, and Flow prompt catalogue structure.
+
+### Task 5 — Player Creation Tools
+
+Design the full player-facing tool ecosystem.
+
+Do not reduce it to a basic character creator and a furniture menu.
+
+### Task 6 — Developer Workbench
+
+Design the internal editor ecosystem.
+
+Prioritize inspectability and practical content production.
+
+### Task 7 — Implementation Roadmap
+
+Break development into small, testable milestones.
+
+Every milestone must have:
+- A concrete deliverable.
+- Acceptance criteria.
+- Relevant tests.
+- Dependencies.
+- Known risks.
+
+### Task 8 — Begin Implementation
+
+Once the preceding decisions are sufficiently validated, implement the first vertical slice.
+
+Do not attempt to implement every planned feature at once.
+
+Do not leave the project in a state where it contains only documentation and placeholder components.
+
+---
+
+# 16. WORKING RULES
+
+Follow these rules throughout development:
+
+1. Be critical. Do not agree with every idea automatically.
+2. Explain technical tradeoffs.
+3. Prefer working systems over impressive-looking architecture.
+4. Do not invent completed functionality.
+5. Do not silently remove existing features.
+6. Preserve existing working conventions unless there is a concrete reason to change them.
+7. Keep domain logic independent and testable.
+8. Keep assets data-driven.
+9. Keep developer tools separate from player-facing tools.
+10. Keep documentation synchronized with implementation.
+11. Never create unnecessary TODO scaffolding.
+12. Do not generate placeholder assets and pretend they are final production assets.
+13. Do not flatten interactive content into static backgrounds.
+14. Do not use AI-generated images as a replacement for functional UI logic.
+15. Do not sacrifice asset consistency for asset quantity.
+16. Do not prematurely implement multiplayer or online infrastructure.
+17. Design for future expansion without implementing every future system immediately.
+18. Maintain a clear distinction between planned, in-progress, and completed work.
+
+When a decision has multiple valid approaches, present the alternatives and explain the consequences.
+
+When information is missing, make a reasonable provisional assumption, document it, and identify whether it needs confirmation.
+
+Do not stop after producing a plan. Continue into implementation when the required decisions are sufficiently established.
+
+---
+
+# FINAL OBJECTIVE
+
+Build the foundation for a large, original, expandable 2D cozy life sandbox.
+
+The player should eventually have extensive freedom to create characters, design spaces, customize objects, establish relationships, define routines, and construct stories.
+
+The developer should have equally extensive tools to create, inspect, modify, validate, and distribute content.
+
+The art pipeline must support hundreds or thousands of coherent assets generated through Google Flow and integrated through a structured, repeatable workflow.
+
+The game must feel like a cohesive creative world, not a collection of unrelated generated illustrations.
+
+**Think of the final product as a life-simulation sandbox combined with a powerful dollhouse editor and an internal content creation studio.**
+
+Start by inspecting the project, defining the product, exploring the art direction, and validating the technical foundation. Then build the first real playable vertical slice.

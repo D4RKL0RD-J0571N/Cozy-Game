@@ -1,0 +1,330 @@
+import type { CharacterInstance, ObjectInstance, RoomInstance, WorldSaveData } from './types';
+
+// ============================================================================
+// DETERMINISTIC SEED WORLD — "WILLOW COTTAGE"
+// Two cozy cutaway rooms, three expressive residents, starter relationships,
+// and routines ready for immediate play on first boot.
+// ============================================================================
+
+export const CURRENT_SCHEMA_VERSION = 1;
+
+export function createDefaultCharacter(
+  id: string,
+  name: string,
+  roomId: string,
+  x: number,
+  y: number,
+  overrides: Partial<CharacterInstance> = {},
+): CharacterInstance {
+  return {
+    id,
+    name,
+    personality: 'Warm & curious',
+    favoriteTag: 'tea',
+    roomId,
+    x,
+    y,
+    appearance: {
+      bodyId: 'body_standard',
+      headShape: 'head_oval',
+      skinTone: '#F3C7A6',
+      eyeShape: 'round',
+      eyeColor: '#3D271E',
+      browStyle: 'soft',
+      mouthStyle: 'smile',
+      blushIntensity: 0.55,
+      hairId: 'hair_bob_soft',
+      hairColor: '#5A3A29',
+      topId: 'top_knit_sweater',
+      topColor: '#C86D51',
+      bottomId: 'bot_wide_trousers',
+      bottomColor: '#6B4E3D',
+      shoesId: 'shoe_mary_janes',
+      shoesColor: '#5B3A29',
+      accessoryId: 'acc_round_glasses',
+      accessoryColor: '#B5893D',
+    },
+    savedOutfits: [],
+    routine: {
+      enabled: false,
+      steps: [
+        {
+          id: `${id}_step_morning`,
+          startHour: 7,
+          endHour: 11,
+          label: 'Morning Tea',
+          capability: 'make_tea',
+          preferredObjectTag: 'tea',
+        },
+        {
+          id: `${id}_step_midday`,
+          startHour: 11,
+          endHour: 15,
+          label: 'Plant Care & Reading',
+          capability: 'read',
+          preferredObjectTag: 'books',
+        },
+        {
+          id: `${id}_step_afternoon`,
+          startHour: 15,
+          endHour: 19,
+          label: 'Cozy Lounge',
+          capability: 'sit',
+          preferredObjectTag: 'seating',
+        },
+        {
+          id: `${id}_step_evening`,
+          startHour: 19,
+          endHour: 24,
+          label: 'Evening Rest',
+          capability: 'sleep',
+          preferredObjectTag: 'comfort',
+        },
+      ],
+    },
+    runtime: {
+      pose: 'idle',
+      expression: 'happy',
+      facing: 1,
+      targetX: null,
+      targetY: null,
+      activeObjectId: null,
+      activeCapability: null,
+      pendingInteraction: null,
+      interactionTimerSec: 0,
+      heldItemKind: 'none',
+      walkDistance: 0,
+      bubble: null,
+      lastRoutineStatus: 'Direct player control',
+    },
+    ...overrides,
+  };
+}
+
+export function createDefaultWorld(
+  worldId = 'world_willow_cottage',
+  worldName = 'Willow Cottage',
+): WorldSaveData {
+  const rooms: RoomInstance[] = [
+    {
+      id: 'room_sunroom_living',
+      name: 'Sunlit Living Studio',
+      locationName: 'Willow Cottage',
+      kind: 'living',
+      width: 1200,
+      height: 680,
+      floorTopY: 422,
+      floorBottomY: 618,
+      wallStyleId: 'wall_sunlit_cream',
+      floorStyleId: 'floor_warm_oak',
+    },
+    {
+      id: 'room_cozy_kitchen',
+      name: 'Bramble Kitchenette',
+      locationName: 'Willow Cottage',
+      kind: 'kitchen',
+      width: 1200,
+      height: 680,
+      floorTopY: 422,
+      floorBottomY: 618,
+      wallStyleId: 'wall_kitchen_tile',
+      floorStyleId: 'floor_checker_cream',
+    },
+  ];
+
+  const characters: CharacterInstance[] = [
+    createDefaultCharacter('char_clara', 'Clara', 'room_sunroom_living', 420, 526, {
+      personality: 'Botanical illustrator who loves chamomile tea',
+      favoriteTag: 'plant',
+      appearance: {
+        bodyId: 'body_standard',
+        headShape: 'head_oval',
+        skinTone: '#F3C7A6',
+        eyeShape: 'round',
+        eyeColor: '#436647',
+        browStyle: 'soft',
+        mouthStyle: 'smile',
+        blushIntensity: 0.6,
+        hairId: 'hair_long_wavy',
+        hairColor: '#B95A33',
+        topId: 'top_knit_sweater',
+        topColor: '#C86D51',
+        bottomId: 'bot_pleated_skirt',
+        bottomColor: '#6B4E3D',
+        shoesId: 'shoe_mary_janes',
+        shoesColor: '#5B3A29',
+        accessoryId: 'acc_wool_beret',
+        accessoryColor: '#8C667E',
+      },
+      routine: {
+        enabled: false,
+        steps: [
+          { id: 'clara_s1', startHour: 6, endHour: 12, label: 'Water the Monstera', capability: 'water_plant', preferredObjectTag: 'plant' },
+          { id: 'clara_s2', startHour: 12, endHour: 17, label: 'Read on Sofa', capability: 'read', preferredObjectTag: 'read_spot' },
+          { id: 'clara_s3', startHour: 17, endHour: 24, label: 'Evening Lamp & Tea', capability: 'make_tea', preferredObjectTag: 'tea' },
+        ],
+      },
+    }),
+    createDefaultCharacter('char_milo', 'Milo', 'room_sunroom_living', 760, 540, {
+      personality: 'Gentle baker & storyteller with a warm laugh',
+      favoriteTag: 'books',
+      appearance: {
+        bodyId: 'body_tall',
+        headShape: 'head_soft_square',
+        skinTone: '#B47249',
+        eyeShape: 'almond',
+        eyeColor: '#3D271E',
+        browStyle: 'thick',
+        mouthStyle: 'grin',
+        blushIntensity: 0.35,
+        hairId: 'hair_curly_puff',
+        hairColor: '#2D2522',
+        topId: 'top_vest_shirt',
+        topColor: '#4F7A72',
+        bottomId: 'bot_wide_trousers',
+        bottomColor: '#3E4C59',
+        shoesId: 'shoe_canvas_sneakers',
+        shoesColor: '#FAF2E4',
+        accessoryId: 'acc_round_glasses',
+        accessoryColor: '#B5893D',
+      },
+      routine: {
+        enabled: true,
+        steps: [
+          { id: 'milo_s1', startHour: 6, endHour: 12, label: 'Pour Morning Tea', capability: 'make_tea', preferredObjectTag: 'tea' },
+          { id: 'milo_s2', startHour: 12, endHour: 18, label: 'Browse Storybook Hutch', capability: 'read', preferredObjectTag: 'books' },
+          { id: 'milo_s3', startHour: 18, endHour: 24, label: 'Lounge in Wingback Chair', capability: 'sit', preferredObjectTag: 'seating' },
+        ],
+      },
+    }),
+    createDefaultCharacter('char_pip', 'Pip', 'room_cozy_kitchen', 560, 534, {
+      personality: 'Playful younger cousin collecting seashells & scones',
+      favoriteTag: 'snack',
+      appearance: {
+        bodyId: 'body_cozy',
+        headShape: 'head_round',
+        skinTone: '#E6AE84',
+        eyeShape: 'wide',
+        eyeColor: '#456482',
+        browStyle: 'gentle',
+        mouthStyle: 'cat_smile',
+        blushIntensity: 0.72,
+        hairId: 'hair_twin_buns',
+        hairColor: '#5A3A29',
+        topId: 'top_cozy_hoodie',
+        topColor: '#D99B43',
+        bottomId: 'bot_garden_shorts',
+        bottomColor: '#557699',
+        shoesId: 'shoe_felt_slippers',
+        shoesColor: '#C86D51',
+        accessoryId: 'acc_ribbon_bow',
+        accessoryColor: '#D69188',
+      },
+      routine: {
+        enabled: true,
+        steps: [
+          { id: 'pip_s1', startHour: 6, endHour: 14, label: 'Kitchen Biscuit Break', capability: 'take_snack', preferredObjectTag: 'snack' },
+          { id: 'pip_s2', startHour: 14, endHour: 24, label: 'Afternoon Nap', capability: 'sleep', preferredObjectTag: 'comfort' },
+        ],
+      },
+    }),
+  ];
+
+  const makeObj = (
+    id: string,
+    defId: string,
+    roomId: string,
+    x: number,
+    y: number,
+    variantId: string,
+    extraState: Partial<ObjectInstance['state']> = {},
+    extraConfig: Partial<ObjectInstance['config']> = {},
+  ): ObjectInstance => ({
+    id,
+    defId,
+    roomId,
+    x,
+    y,
+    config: {
+      variantId,
+      flipped: false,
+      locked: false,
+      layerBias: 0,
+      ...extraConfig,
+    },
+    state: {
+      isOpen: false,
+      isLit: false,
+      isWatered: false,
+      curtainOpen: true,
+      occupantIds: [],
+      storedItems: [],
+      ...extraState,
+    },
+  });
+
+  const objects: ObjectInstance[] = [
+    // Room 1: Sunlit Living Studio
+    makeObj('obj_living_window', 'furn_window_arch', 'room_sunroom_living', 560, 222, 'var_win_cream', { curtainOpen: true }),
+    makeObj('obj_living_art', 'furn_art_frame', 'room_sunroom_living', 865, 224, 'var_art_meadow'),
+    makeObj('obj_living_rug', 'furn_rug_woven', 'room_sunroom_living', 560, 540, 'var_rug_harvest'),
+    makeObj('obj_living_bookshelf', 'furn_bookshelf_tall', 'room_sunroom_living', 162, 444, 'var_shelf_walnut'),
+    makeObj('obj_living_lamp', 'furn_lamp_floor', 'room_sunroom_living', 302, 452, 'var_lamp_parchment', { isLit: true }),
+    makeObj('obj_living_sofa', 'furn_sofa_linen', 'room_sunroom_living', 555, 466, 'var_sofa_sage'),
+    makeObj('obj_living_table', 'furn_table_oak_coffee', 'room_sunroom_living', 558, 560, 'var_table_oak'),
+    makeObj('obj_living_teacup', 'prop_teacup_ceramic', 'room_sunroom_living', 534, 520, 'var_cup_terracotta', {}, { layerBias: 48 }),
+    makeObj('obj_living_book', 'prop_storybook', 'room_sunroom_living', 588, 522, 'var_book_cobalt', {}, { layerBias: 48 }),
+    makeObj('obj_living_armchair', 'furn_armchair_reading', 'room_sunroom_living', 845, 486, 'var_chair_honey'),
+    makeObj('obj_living_plant', 'furn_plant_monstera', 'room_sunroom_living', 964, 462, 'var_plant_clay'),
+    makeObj('obj_living_wardrobe', 'furn_wardrobe_maple', 'room_sunroom_living', 1076, 448, 'var_wardrobe_maple'),
+
+    // Room 2: Bramble Kitchenette
+    makeObj('obj_kitchen_window', 'furn_window_arch', 'room_cozy_kitchen', 640, 224, 'var_win_sage', { curtainOpen: true }),
+    makeObj('obj_kitchen_art', 'furn_art_frame', 'room_cozy_kitchen', 920, 236, 'var_art_hills'),
+    makeObj('obj_kitchen_rug', 'furn_rug_woven', 'room_cozy_kitchen', 620, 534, 'var_rug_meadow'),
+    makeObj('obj_kitchen_fridge', 'furn_fridge_cream', 'room_cozy_kitchen', 210, 448, 'var_fridge_cream'),
+    makeObj('obj_kitchen_teacart', 'furn_tea_cart', 'room_cozy_kitchen', 430, 468, 'var_cart_oak'),
+    makeObj('obj_kitchen_daybed', 'furn_bed_daybed', 'room_cozy_kitchen', 840, 472, 'var_bed_patchwork'),
+    makeObj('obj_kitchen_plant', 'furn_plant_monstera', 'room_cozy_kitchen', 1045, 468, 'var_plant_ceramic'),
+    makeObj('obj_kitchen_lamp', 'furn_lamp_floor', 'room_cozy_kitchen', 1098, 456, 'var_lamp_olive', { isLit: true }),
+  ];
+
+  return {
+    schemaVersion: CURRENT_SCHEMA_VERSION,
+    id: worldId,
+    name: worldName,
+    updatedAt: Date.now(),
+    activeRoomId: 'room_sunroom_living',
+    activeCharacterId: 'char_clara',
+    timeOfDayMinutes: 9 * 60 + 30, // 9:30 AM sunlit morning
+    clockRunning: true,
+    rooms,
+    characters,
+    objects,
+    relationships: [
+      {
+        id: 'rel_clara_milo',
+        characterAId: 'char_clara',
+        characterBId: 'char_milo',
+        kind: 'roommates',
+        note: 'Share Willow Cottage and host Sunday tea afternoons.',
+      },
+      {
+        id: 'rel_clara_pip',
+        characterAId: 'char_clara',
+        characterBId: 'char_pip',
+        kind: 'family',
+        customLabel: 'Cousins',
+        note: 'Pip visits every weekend for baking and sketching.',
+      },
+      {
+        id: 'rel_milo_pip',
+        characterAId: 'char_milo',
+        characterBId: 'char_pip',
+        kind: 'best_friends',
+        note: 'Kitchen taste-testing team.',
+      },
+    ],
+    anchorOverrides: {},
+  };
+}

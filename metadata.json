@@ -1,0 +1,6 @@
+{
+  "name": "Meadowloom",
+  "description": "A cozy 2D dollhouse life sandbox with modular character creation, room decorating, interactive stories, and an integrated developer content workbench.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
