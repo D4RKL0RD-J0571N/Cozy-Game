@@ -501,12 +501,18 @@ export function DeveloperWorkbench({
           {tab === 'assets' && (
             <>
               {/* Audit Summary */}
-              <div className="grid grid-cols-3 gap-2 font-mono-tabular">
+              <div className="grid grid-cols-4 gap-2 font-mono-tabular">
                 <div className="rounded-lg border border-[#3E322C] bg-[#2B231F] p-2.5">
                   <div className="text-lg font-bold text-[#84C77D]">
+                    {assetAudit.flowImportedCount}
+                  </div>
+                  <div className="text-[11px] text-[#B8A699]">Flow Imported</div>
+                </div>
+                <div className="rounded-lg border border-[#3E322C] bg-[#2B231F] p-2.5">
+                  <div className="text-lg font-bold text-[#E6D6C3]">
                     {assetAudit.proceduralReadyCount}
                   </div>
-                  <div className="text-[11px] text-[#B8A699]">Ready Assets</div>
+                  <div className="text-[11px] text-[#B8A699]">Procedural</div>
                 </div>
                 <div className="rounded-lg border border-[#3E322C] bg-[#2B231F] p-2.5">
                   <div className="text-lg font-bold text-[#FAF6EE]">
@@ -518,7 +524,7 @@ export function DeveloperWorkbench({
                   <div className="text-lg font-bold text-[#D99B43]">
                     {assetAudit.unusedAssetIds.length}
                   </div>
-                  <div className="text-[11px] text-[#B8A699]">Planned / Unused</div>
+                  <div className="text-[11px] text-[#B8A699]">Unbound / Planned</div>
                 </div>
               </div>
 
@@ -598,23 +604,46 @@ export function DeveloperWorkbench({
                   aria-label="Filter asset registry"
                   className="mb-2 w-full rounded-lg border border-[#4C3E36] bg-[#1C1714] px-3 py-1.5 text-xs text-[#FAF6EE]"
                 />
-                <div className="max-h-52 space-y-1.5 overflow-y-auto">
+                <div className="max-h-72 space-y-1.5 overflow-y-auto">
                   {filteredAssets.map((asset) => (
                     <div
                       key={asset.id}
-                      className="rounded-lg border border-[#3E322C] bg-[#2B231F] px-3 py-2"
+                      className="flex items-center gap-3 rounded-lg border border-[#3E322C] bg-[#2B231F] px-3 py-2"
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] font-semibold text-[#FAF6EE]">
-                          {asset.id}
-                        </span>
-                        <span className="font-mono text-[10px] text-[#D99B43]">
-                          {asset.width}×{asset.height} · {asset.status}
-                        </span>
+                      {asset.status === 'flow_imported' && (
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-md border border-[#4C3E36] bg-[#FAF3E6] p-1">
+                          <img
+                            src={asset.path}
+                            alt={asset.id}
+                            loading="lazy"
+                            className="max-h-full max-w-full object-contain"
+                          />
+                        </div>
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="truncate font-mono text-[11px] font-semibold text-[#FAF6EE]">
+                            {asset.id}
+                          </span>
+                          <span
+                            className={`shrink-0 font-mono text-[10px] ${
+                              asset.status === 'flow_imported'
+                                ? 'text-[#84C77D]'
+                                : 'text-[#D99B43]'
+                            }`}
+                          >
+                            {asset.width}×{asset.height} · {asset.status}
+                          </span>
+                        </div>
+                        <p className="mt-0.5 truncate text-[11px] text-[#B8A699]">
+                          {asset.sourceBatch} · {asset.path}
+                        </p>
+                        {asset.originalPath && (
+                          <p className="mt-0.5 truncate font-mono text-[10px] text-[#8E7B6D]">
+                            Original preserved: {asset.originalPath}
+                          </p>
+                        )}
                       </div>
-                      <p className="mt-0.5 text-[11px] text-[#B8A699]">
-                        {asset.sourceBatch} · {asset.path}
-                      </p>
                     </div>
                   ))}
                 </div>

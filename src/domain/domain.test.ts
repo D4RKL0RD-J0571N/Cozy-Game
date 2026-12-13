@@ -164,10 +164,11 @@ test('relationships resolve bidirectionally and persist through save serializati
   assert.ok(corrupt.world.rooms.length > 0);
 });
 
-test('asset registry audit finds zero missing definition references and reports planned unused assets', () => {
+test('asset registry audit finds zero missing definition references and reports imported + planned assets', () => {
   const report = auditAssetRegistry();
   assert.equal(report.missingAssetIds.length, 0);
-  assert.ok(report.proceduralReadyCount >= 30);
+  assert.equal(report.flowImportedCount, 328);
+  assert.ok(report.proceduralReadyCount >= 20);
   assert.ok(report.unusedAssetIds.includes('asset_pet_cat_tabby'));
 });
 

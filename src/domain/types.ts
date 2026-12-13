@@ -392,20 +392,31 @@ export interface DomainEvent {
 
 // --- ASSET REGISTRY & NINE-SLICE MODELS -------------------------------------
 
-export type AssetValidationStatus = 'procedural_ready' | 'flow_planned' | 'missing_ref';
+export type AssetValidationStatus =
+  | 'flow_imported'
+  | 'procedural_ready'
+  | 'flow_planned'
+  | 'missing_ref';
 
 export interface AssetRecord {
   readonly id: StableId;
   readonly filename: string;
   readonly path: string;
+  readonly originalPath?: string;
   readonly category:
     | 'character_body'
+    | 'character_face'
     | 'character_hair'
+    | 'character_reference'
     | 'clothing'
     | 'furniture'
     | 'prop'
+    | 'pet'
     | 'architecture'
+    | 'room_surface'
     | 'ui_nineslice'
+    | 'ui_control'
+    | 'ui_icon'
     | 'fx';
   readonly width: number;
   readonly height: number;

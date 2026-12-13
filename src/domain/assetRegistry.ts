@@ -1,3 +1,4 @@
+import flowAssetsData from '../data/flowAssets.json';
 import { BODY_DEFS, CLOTHING_DEFS, HAIR_DEFS, OBJECT_DEFS } from './definitions';
 import { NINE_SLICE_LIST } from './nineSlice';
 import type { AssetRecord } from './types';
@@ -5,11 +6,34 @@ import type { AssetRecord } from './types';
 // ============================================================================
 // ASSET REGISTRY & VALIDATION
 // Tracks every visual asset ID, planned Flow batch, file path, and usage refs.
-// When PNG files generated in Google Flow are placed at these paths, the loader
-// upgrades procedural Storybook Gouache fallbacks automatically.
+// Organized Google Flow PNGs in src/data/flowAssets.json automatically upgrade
+// matching procedural records to `flow_imported` and register new assets.
 // ============================================================================
 
-export const ASSET_REGISTRY: readonly AssetRecord[] = [
+const FLOW_IMPORTED_RECORDS = flowAssetsData as readonly AssetRecord[];
+const FLOW_IMPORTED_BY_ID = new Map<string, AssetRecord>(
+  FLOW_IMPORTED_RECORDS.map((record) => [record.id, record]),
+);
+
+function applyFlowOverride(record: AssetRecord): AssetRecord {
+  const imported = FLOW_IMPORTED_BY_ID.get(record.id);
+  if (!imported) return record;
+  return {
+    ...record,
+    filename: imported.filename,
+    path: imported.path,
+    originalPath: imported.originalPath,
+    category: imported.category,
+    width: imported.width,
+    height: imported.height,
+    transparent: imported.transparent,
+    sourceBatch: imported.sourceBatch,
+    status: 'flow_imported',
+    notes: imported.notes,
+  };
+}
+
+const BASE_ASSET_REGISTRY: readonly AssetRecord[] = [
   // Batch 02 — Character Body Bases
   ...BODY_DEFS.map<AssetRecord>((b) => ({
     id: b.assetId,
@@ -114,12 +138,12 @@ export const ASSET_REGISTRY: readonly AssetRecord[] = [
     notes: `Borders T${ns.borderTop} R${ns.borderRight} B${ns.borderBottom} L${ns.borderLeft} (${ns.edgeMode}).`,
   })),
 
-  // Planned expansion asset records (kept explicit so Asset Registry demonstrates unused/planned auditing)
+  // Planned expansion asset records
   {
     id: 'asset_pet_cat_tabby',
     filename: 'pet_cat_tabby_idle_01.png',
     path: '/assets/pets/pet_cat_tabby_idle_01.png',
-    category: 'prop',
+    category: 'pet',
     width: 512,
     height: 512,
     transparent: true,
@@ -143,8 +167,16 @@ export const ASSET_REGISTRY: readonly AssetRecord[] = [
   },
 ];
 
+const BASE_IDS = new Set(BASE_ASSET_REGISTRY.map((r) => r.id));
+
+export const ASSET_REGISTRY: readonly AssetRecord[] = [
+  ...BASE_ASSET_REGISTRY.map(applyFlowOverride),
+  ...FLOW_IMPORTED_RECORDS.filter((r) => !BASE_IDS.has(r.id)),
+];
+
 export interface AssetAuditReport {
   totalRegistered: number;
+  flowImportedCount: number;
   proceduralReadyCount: number;
   flowPlannedCount: number;
   missingAssetIds: string[];
@@ -184,6 +216,7 @@ export function auditAssetRegistry(
 
   return {
     totalRegistered: registry.length,
+    flowImportedCount: registry.filter((a) => a.status === 'flow_imported').length,
     proceduralReadyCount: registry.filter((a) => a.status === 'procedural_ready').length,
     flowPlannedCount: registry.filter((a) => a.status === 'flow_planned').length,
     missingAssetIds: Array.from(missingSet),
